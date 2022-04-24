@@ -187,6 +187,10 @@ class LibraryBase(object):
                value = datetime.fromtimestamp(value)
                return TZ_LOCAL.localize(value).astimezone(pytz.utc)
 
+            if isinstance(value, int):
+                value = datetime.fromtimestamp(value)
+                return value
+
             if not isinstance(value, datetime):
                log.debug('Invalid value provided for DateTimeField: %r (expected datetime instance)', value)
                return None
