@@ -188,7 +188,7 @@ class LibraryBase(object):
                return TZ_LOCAL.localize(value).astimezone(pytz.utc)
 
             if isinstance(value, int):
-                value = datetime.fromtimestamp(value)
+                value = datetime.fromtimestamp(value, pytz.utc)
                 return value
 
             if not isinstance(value, datetime):
